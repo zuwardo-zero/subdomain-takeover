@@ -6,7 +6,6 @@
       "cname_patterns": [
         "s3.amazonaws.com",
         "s3-website",
-        "s3.",
         ".s3.amazonaws.com",
         "s3-website-",
         ".s3-website."
@@ -36,7 +35,8 @@
       ],
       "nxdomain": false,
       "confidence": "High",
-      "ns_patterns": []
+      "ns_patterns": [],
+      "status": "Vulnerable"
     },
     {
       "name": "AWS Elastic Beanstalk",
@@ -55,7 +55,8 @@
       ],
       "nxdomain": true,
       "confidence": "High",
-      "ns_patterns": []
+      "ns_patterns": [],
+      "status": "Vulnerable"
     },
     {
       "name": "GitHub Pages",
@@ -86,8 +87,9 @@
         }
       ],
       "nxdomain": false,
-      "confidence": "High",
-      "ns_patterns": []
+      "confidence": "Medium",
+      "ns_patterns": [],
+      "status": "Edge case"
     },
     {
       "name": "Heroku",
@@ -114,8 +116,9 @@
         }
       ],
       "nxdomain": false,
-      "confidence": "High",
-      "ns_patterns": []
+      "confidence": "Medium",
+      "ns_patterns": [],
+      "status": "Edge case"
     },
     {
       "name": "Microsoft Azure Web App",
@@ -161,7 +164,8 @@
       ],
       "nxdomain": true,
       "confidence": "High",
-      "ns_patterns": []
+      "ns_patterns": [],
+      "status": "Vulnerable"
     },
     {
       "name": "Netlify",
@@ -191,8 +195,9 @@
         }
       ],
       "nxdomain": false,
-      "confidence": "High",
-      "ns_patterns": []
+      "confidence": "Medium",
+      "ns_patterns": [],
+      "status": "Edge case"
     },
     {
       "name": "Fastly",
@@ -218,8 +223,9 @@
         }
       ],
       "nxdomain": false,
-      "confidence": "High",
-      "ns_patterns": []
+      "confidence": "Low",
+      "ns_patterns": [],
+      "status": "Not vulnerable"
     },
     {
       "name": "Shopify",
@@ -246,8 +252,9 @@
         }
       ],
       "nxdomain": false,
-      "confidence": "High",
-      "ns_patterns": []
+      "confidence": "Medium",
+      "ns_patterns": [],
+      "status": "Edge case"
     },
     {
       "name": "GitLab Pages",
@@ -273,33 +280,9 @@
         }
       ],
       "nxdomain": false,
-      "confidence": "High",
-      "ns_patterns": []
-    },
-    {
-      "name": "Cloudflare Pages",
-      "id": "cloudflare_pages",
-      "cname_patterns": [
-        "pages.dev",
-        "cloudflarepages.com"
-      ],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "Project not found",
-            "Deployment not found",
-            "This site can't be reached"
-          ],
-          "description": "Cloudflare Pages project not found - can be claimed"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "High",
-      "ns_patterns": []
+      "confidence": "Low",
+      "ns_patterns": [],
+      "status": "Not vulnerable"
     },
     {
       "name": "Vercel",
@@ -328,8 +311,9 @@
         }
       ],
       "nxdomain": false,
-      "confidence": "High",
-      "ns_patterns": []
+      "confidence": "Medium",
+      "ns_patterns": [],
+      "status": "Edge case"
     },
     {
       "name": "Firebase Hosting",
@@ -353,8 +337,9 @@
         }
       ],
       "nxdomain": false,
-      "confidence": "High",
-      "ns_patterns": []
+      "confidence": "Low",
+      "ns_patterns": [],
+      "status": "Not vulnerable"
     },
     {
       "name": "Bitbucket Pages",
@@ -378,7 +363,8 @@
       ],
       "nxdomain": false,
       "confidence": "High",
-      "ns_patterns": []
+      "ns_patterns": [],
+      "status": "Vulnerable"
     },
     {
       "name": "Surge.sh",
@@ -403,7 +389,8 @@
       ],
       "nxdomain": false,
       "confidence": "High",
-      "ns_patterns": []
+      "ns_patterns": [],
+      "status": "Vulnerable"
     },
     {
       "name": "Pantheon",
@@ -430,7 +417,8 @@
       ],
       "nxdomain": false,
       "confidence": "High",
-      "ns_patterns": []
+      "ns_patterns": [],
+      "status": "Vulnerable"
     },
     {
       "name": "Acquia Cloud",
@@ -454,8 +442,9 @@
         }
       ],
       "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
+      "confidence": "Low",
+      "ns_patterns": [],
+      "status": "Not vulnerable"
     },
     {
       "name": "Ghost(Pro)",
@@ -481,7 +470,8 @@
       ],
       "nxdomain": false,
       "confidence": "High",
-      "ns_patterns": []
+      "ns_patterns": [],
+      "status": "Vulnerable"
     },
     {
       "name": "Webflow",
@@ -506,8 +496,9 @@
         }
       ],
       "nxdomain": false,
-      "confidence": "High",
-      "ns_patterns": []
+      "confidence": "Medium",
+      "ns_patterns": [],
+      "status": "Edge case"
     },
     {
       "name": "Wix",
@@ -532,8 +523,9 @@
         }
       ],
       "nxdomain": false,
-      "confidence": "High",
-      "ns_patterns": []
+      "confidence": "Medium",
+      "ns_patterns": [],
+      "status": "Edge case"
     },
     {
       "name": "Squarespace",
@@ -557,8 +549,9 @@
         }
       ],
       "nxdomain": false,
-      "confidence": "High",
-      "ns_patterns": []
+      "confidence": "Low",
+      "ns_patterns": [],
+      "status": "Not vulnerable"
     },
     {
       "name": "Agile CRM",
@@ -579,8 +572,9 @@
         }
       ],
       "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
+      "confidence": "High",
+      "ns_patterns": [],
+      "status": "Vulnerable"
     },
     {
       "name": "Anima",
@@ -601,69 +595,9 @@
         }
       ],
       "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "Campaign Monitor",
-      "id": "campaign_monitor",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "Trying to access your account?"
-          ],
-          "description": "Campaign Monitor account not found - can be claimed"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "Canny",
-      "id": "canny",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "Company Not Found",
-            "There is no such company. Did you enter the right URL?"
-          ],
-          "description": "Canny company not found - can be claimed"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "Cargo Collective",
-      "id": "cargo_collective",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "404 Not Found"
-          ],
-          "description": "Cargo Collective page not found - can be claimed"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
+      "confidence": "High",
+      "ns_patterns": [],
+      "status": "Vulnerable"
     },
     {
       "name": "Digital Ocean",
@@ -685,7 +619,8 @@
         "ns1.digitalocean.com",
         "ns2.digitalocean.com",
         "ns3.digitalocean.com"
-      ]
+      ],
+      "status": "Vulnerable"
     },
     {
       "name": "Discourse",
@@ -704,28 +639,8 @@
       ],
       "nxdomain": true,
       "confidence": "High",
-      "ns_patterns": []
-    },
-    {
-      "name": "Frontify",
-      "id": "frontify",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "404 - Page Not Found",
-            "Oops... looks like you got lost"
-          ],
-          "description": "Frontify page not found - edge case"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
+      "ns_patterns": [],
+      "status": "Vulnerable"
     },
     {
       "name": "Gemfury",
@@ -746,28 +661,9 @@
         }
       ],
       "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "GetResponse",
-      "id": "getresponse",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "With GetResponse Landing Pages, lead generation has never been easier"
-          ],
-          "description": "GetResponse landing page not found - can be claimed"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
+      "confidence": "High",
+      "ns_patterns": [],
+      "status": "Vulnerable"
     },
     {
       "name": "HatenaBlog",
@@ -788,8 +684,9 @@
         }
       ],
       "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
+      "confidence": "High",
+      "ns_patterns": [],
+      "status": "Vulnerable"
     },
     {
       "name": "Help Juice",
@@ -810,8 +707,9 @@
         }
       ],
       "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
+      "confidence": "High",
+      "ns_patterns": [],
+      "status": "Vulnerable"
     },
     {
       "name": "Help Scout",
@@ -832,8 +730,9 @@
         }
       ],
       "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
+      "confidence": "High",
+      "ns_patterns": [],
+      "status": "Vulnerable"
     },
     {
       "name": "Helprace",
@@ -854,28 +753,9 @@
         }
       ],
       "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "Intercom",
-      "id": "intercom",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "Uh oh. That page doesn't exist."
-          ],
-          "description": "Intercom page not found - edge case"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
+      "confidence": "High",
+      "ns_patterns": [],
+      "status": "Vulnerable"
     },
     {
       "name": "JetBrains YouTrack",
@@ -896,28 +776,9 @@
         }
       ],
       "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "Landingi",
-      "id": "landingi",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "It looks like you're lost..."
-          ],
-          "description": "Landingi page not found - edge case"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
+      "confidence": "High",
+      "ns_patterns": [],
+      "status": "Vulnerable"
     },
     {
       "name": "LaunchRock",
@@ -938,28 +799,9 @@
         }
       ],
       "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "Mashery",
-      "id": "mashery",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "Unrecognized domain"
-          ],
-          "description": "Mashery unrecognized domain - edge case"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
+      "confidence": "High",
+      "ns_patterns": [],
+      "status": "Vulnerable"
     },
     {
       "name": "Microsoft Azure",
@@ -993,7 +835,8 @@
       ],
       "nxdomain": true,
       "confidence": "High",
-      "ns_patterns": []
+      "ns_patterns": [],
+      "status": "Vulnerable"
     },
     {
       "name": "Ngrok",
@@ -1014,28 +857,9 @@
         }
       ],
       "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "Pingdom",
-      "id": "pingdom",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "Sorry, couldn't find the status page"
-          ],
-          "description": "Pingdom status page not found - can be claimed"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
+      "confidence": "High",
+      "ns_patterns": [],
+      "status": "Vulnerable"
     },
     {
       "name": "Readme.io",
@@ -1056,48 +880,9 @@
         }
       ],
       "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "Readthedocs",
-      "id": "readthedocs",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "The link you have followed or the URL that you entered does not exist."
-          ],
-          "description": "Readthedocs project not found - can be claimed"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "Short.io",
-      "id": "short_io",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "Link does not exist"
-          ],
-          "description": "Short.io link not found - can be claimed"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
+      "confidence": "High",
+      "ns_patterns": [],
+      "status": "Vulnerable"
     },
     {
       "name": "SmartJobBoard",
@@ -1120,28 +905,9 @@
         }
       ],
       "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "Smartling",
-      "id": "smartling",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "Domain is not configured"
-          ],
-          "description": "Smartling domain not configured - edge case"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
+      "confidence": "High",
+      "ns_patterns": [],
+      "status": "Vulnerable"
     },
     {
       "name": "Strikingly",
@@ -1163,7 +929,8 @@
       ],
       "nxdomain": false,
       "confidence": "High",
-      "ns_patterns": []
+      "ns_patterns": [],
+      "status": "Vulnerable"
     },
     {
       "name": "SurveySparrow",
@@ -1184,48 +951,9 @@
         }
       ],
       "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "Tilda",
-      "id": "tilda",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "Please renew your subscription"
-          ],
-          "description": "Tilda subscription expired - edge case"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "Tumblr",
-      "id": "tumblr",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "Whatever you were looking for doesn't currently exist at this address"
-          ],
-          "description": "Tumblr page not found - edge case"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
+      "confidence": "High",
+      "ns_patterns": [],
+      "status": "Vulnerable"
     },
     {
       "name": "Uberflip",
@@ -1246,8 +974,9 @@
         }
       ],
       "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
+      "confidence": "High",
+      "ns_patterns": [],
+      "status": "Vulnerable"
     },
     {
       "name": "Uptimerobot",
@@ -1268,8 +997,9 @@
         }
       ],
       "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
+      "confidence": "High",
+      "ns_patterns": [],
+      "status": "Vulnerable"
     },
     {
       "name": "WordPress",
@@ -1291,7 +1021,8 @@
       ],
       "nxdomain": false,
       "confidence": "High",
-      "ns_patterns": []
+      "ns_patterns": [],
+      "status": "Vulnerable"
     },
     {
       "name": "Worksites",
@@ -1314,28 +1045,9 @@
         }
       ],
       "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "Zendesk",
-      "id": "zendesk",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "Help Center Closed"
-          ],
-          "description": "Zendesk help center closed - can be claimed"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
+      "confidence": "High",
+      "ns_patterns": [],
+      "status": "Vulnerable"
     },
     {
       "name": "Airee.ru",
@@ -1350,14 +1062,15 @@
             402
           ],
           "body_patterns": [
-            "\u041e\u0448\u0438\u0431\u043a\u0430 402. \u0421\u0435\u0440\u0432\u0438\u0441 \u0410\u0439\u0440\u0438.\u0440\u0444 \u043d\u0435 \u043e\u043f\u043b\u0430\u0447\u0435\u043d"
+            "Ошибка 402. Сервис Айри.рф не оплачен"
           ],
           "description": "Airee.ru service unpaid - can be claimed"
         }
       ],
       "nxdomain": false,
       "confidence": "High",
-      "ns_patterns": []
+      "ns_patterns": [],
+      "status": "Vulnerable"
     },
     {
       "name": "JetBrains",
@@ -1378,396 +1091,9 @@
         }
       ],
       "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "Akamai",
-      "id": "akamai",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [],
-          "body_patterns": [],
-          "description": "ViewerCertificateException",
-          "nxdomain": false
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "Cloudfront",
-      "id": "cloudfront",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [],
-          "body_patterns": [
-            "ViewerCertificateException"
-          ],
-          "description": "ViewerCertificateException",
-          "nxdomain": false
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "Desk",
-      "id": "desk",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [],
-          "body_patterns": [
-            "Please try again or try Desk.com free for 14 days."
-          ],
-          "description": "Desk free trial offer"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "Dreamhost",
-      "id": "dreamhost",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "The requested URL was not found on this server. That's all we know."
-          ],
-          "description": "Dreamhost 404 page"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "Feedpress",
-      "id": "feedpress",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [],
-          "body_patterns": [
-            "The feed has not been found."
-          ],
-          "description": "Feedpress feed not found"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "Fly.io",
-      "id": "fly_io",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "404 Not Found"
-          ],
-          "description": "Fly.io 404 page"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "Freshdesk",
-      "id": "freshdesk",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "We couldn't find servicedesk.victim.tld Maybe this is still fresh! You can claim it now at http://www.freshservice.com/signup"
-          ],
-          "description": "Freshdesk not found - can be claimed"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "Key CDN",
-      "id": "key_cdn",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "Unrecognized domain"
-          ],
-          "description": "Key CDN unrecognized domain"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "Kinsta",
-      "id": "kinsta",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "No Site For Domain"
-          ],
-          "description": "Kinsta 404 page"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "Mailchimp",
-      "id": "mailchimp",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "We can't find that page It looks like you're trying to reach a page that was built by Mailchimp but is no longer active."
-          ],
-          "description": "Mailchimp page no longer active"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "Smugsmug",
-      "id": "smugsmug",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "Whatever you were looking for doesn't currently exist at this address"
-          ],
-          "description": "Smugsmug 404 page"
-        }
-      ],
-      "nxdomain": false,
       "confidence": "High",
-      "ns_patterns": []
-    },
-    {
-      "name": "Bitbucket",
-      "id": "bitbucket_org",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "Repository not found",
-            "Page not found",
-            "404 - Bitbucket"
-          ],
-          "description": "Bitbucket Pages repository not found - can be claimed"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "High",
-      "ns_patterns": []
-    },
-    {
-      "name": "Unbounce",
-      "id": "unbounce",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "The requested URL was not found on this server."
-          ],
-          "description": "Unbounce 404 page"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "UserVoice",
-      "id": "uservoice",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [],
-          "body_patterns": [
-            "This UserVoice subdomain is currently available!"
-          ],
-          "description": "UserVoice subdomain available"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "WP Engine",
-      "id": "wp_engine",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [],
-          "body_patterns": [],
-          "description": ""
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "Google Cloud Storage",
-      "id": "google_cloud_storage",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "<?xml version='1.0' encoding='UTF-8'?><Error><Code>NoSuchBucket</Code><Message>The specified bucket does not exist.</Message></Error>"
-          ],
-          "description": "Google Cloud Storage bucket not found - can be claimed"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "High",
-      "ns_patterns": []
-    },
-    {
-      "name": "Google Sites",
-      "id": "google_sites",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "The requested URL was not found on this server. That's all we know."
-          ],
-          "description": "Google Sites 404 page - can be claimed"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "High",
-      "ns_patterns": []
-    },
-    {
-      "name": "HubSpot",
-      "id": "hubspot",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "This page isn't available"
-          ],
-          "description": "HubSpot page not found - can be claimed"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "Instapage",
-      "id": "instapage",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "No Site For Domain"
-          ],
-          "description": "Instapage 404 page - can be claimed"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
-    },
-    {
-      "name": "Sendgrid",
-      "id": "sendgrid",
-      "cname_patterns": [],
-      "a_record_patterns": [],
-      "takeover_signatures": [
-        {
-          "status_codes": [
-            404
-          ],
-          "body_patterns": [
-            "The requested URL was not found on this server."
-          ],
-          "description": "Sendgrid 404 page - can be claimed"
-        }
-      ],
-      "nxdomain": false,
-      "confidence": "Medium",
-      "ns_patterns": []
+      "ns_patterns": [],
+      "status": "Vulnerable"
     }
   ]
 }

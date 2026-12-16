@@ -89,7 +89,14 @@ pub struct ValidationResult {
 pub struct ScanResults {
     pub target_domain: String,
     pub scan_timestamp: String,
+    /// Number of unique candidate subdomains submitted to DNS resolution
     pub total_subdomains_checked: usize,
+    /// Number of candidates that had non-wildcard DNS data
+    #[serde(default)]
+    pub total_resolved: usize,
+    /// Number of provider-matched results included in `results`
+    #[serde(default)]
+    pub total_matched: usize,
     pub vulnerable_count: usize,
     pub results: Vec<TakeoverResult>,
     pub metadata: ScanMetadata,
@@ -125,6 +132,10 @@ pub struct ProviderFingerprint {
     pub takeover_signatures: Vec<TakeoverSignature>,
     pub nxdomain: bool,
     pub confidence: String,
+    /// Source status from can-i-take-over-xyz ("Vulnerable", "Edge case",
+    /// "Not vulnerable"). Optional for backwards compatibility.
+    #[serde(default)]
+    pub status: Option<String>,
 }
 
 /// Takeover vulnerability signature

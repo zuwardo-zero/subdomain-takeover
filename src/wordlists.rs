@@ -5002,7 +5002,7 @@ pub fn get_builtin_wordlist() -> Vec<String> {
         "bewerbung",
         "bhc",
         "bibliotecadigital",
-        "bilbo"
+        "bilbo",
     ]
     .into_iter()
     .map(String::from)
@@ -5014,10 +5014,24 @@ pub fn get_extended_wordlist() -> Vec<String> {
     let mut words = get_builtin_wordlist();
 
     // Add common prefixes/suffixes combinations
-    let prefixes = ["my", "our", "the", "get", "go", "try", "use", "new", "old", "vip"];
-    let suffixes = ["app", "site", "web", "online", "net", "io", "ai", "tech", "labs", "studio"];
+    let prefixes = [
+        "my", "our", "the", "get", "go", "try", "use", "new", "old", "vip",
+    ];
+    let suffixes = [
+        "app", "site", "web", "online", "net", "io", "ai", "tech", "labs", "studio",
+    ];
 
-    let base_words = ["app", "api", "admin", "panel", "dashboard", "portal", "site", "web", "platform"];
+    let base_words = [
+        "app",
+        "api",
+        "admin",
+        "panel",
+        "dashboard",
+        "portal",
+        "site",
+        "web",
+        "platform",
+    ];
 
     for base in &base_words {
         for prefix in &prefixes {
@@ -5039,7 +5053,10 @@ pub fn get_extended_wordlist() -> Vec<String> {
     }
 
     // Add regional variations
-    let regions = ["us", "eu", "uk", "ca", "au", "jp", "sg", "in", "br", "de", "fr", "nl", "asia", "emea", "apac", "latam", "na"];
+    let regions = [
+        "us", "eu", "uk", "ca", "au", "jp", "sg", "in", "br", "de", "fr", "nl", "asia", "emea",
+        "apac", "latam", "na",
+    ];
     for base in &["api", "app", "cdn", "db", "cache"] {
         for region in &regions {
             words.push(format!("{}-{}", base, region));
@@ -5055,13 +5072,68 @@ pub fn get_extended_wordlist() -> Vec<String> {
 /// Get a minimal wordlist for quick scans
 pub fn get_minimal_wordlist() -> Vec<String> {
     vec![
-        "www", "mail", "ftp", "ssh", "vpn", "admin", "api", "app", "dev", "test", "stage",
-        "staging", "prod", "production", "beta", "demo", "sandbox", "cdn", "static",
-        "assets", "media", "images", "files", "download", "blog", "shop", "store",
-        "support", "help", "docs", "wiki", "status", "monitor", "grafana", "kibana",
-        "jenkins", "gitlab", "github", "git", "registry", "docker", "k8s", "kubernetes",
-        "db", "database", "redis", "cache", "queue", "worker", "auth", "login", "sso",
-        "vault", "config", "consul", "etcd", "mx", "mx1", "mx2", "ns1", "ns2", "dns",
+        "www",
+        "mail",
+        "ftp",
+        "ssh",
+        "vpn",
+        "admin",
+        "api",
+        "app",
+        "dev",
+        "test",
+        "stage",
+        "staging",
+        "prod",
+        "production",
+        "beta",
+        "demo",
+        "sandbox",
+        "cdn",
+        "static",
+        "assets",
+        "media",
+        "images",
+        "files",
+        "download",
+        "blog",
+        "shop",
+        "store",
+        "support",
+        "help",
+        "docs",
+        "wiki",
+        "status",
+        "monitor",
+        "grafana",
+        "kibana",
+        "jenkins",
+        "gitlab",
+        "github",
+        "git",
+        "registry",
+        "docker",
+        "k8s",
+        "kubernetes",
+        "db",
+        "database",
+        "redis",
+        "cache",
+        "queue",
+        "worker",
+        "auth",
+        "login",
+        "sso",
+        "vault",
+        "config",
+        "consul",
+        "etcd",
+        "mx",
+        "mx1",
+        "mx2",
+        "ns1",
+        "ns2",
+        "dns",
     ]
     .into_iter()
     .map(String::from)

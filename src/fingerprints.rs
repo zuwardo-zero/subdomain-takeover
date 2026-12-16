@@ -95,19 +95,63 @@ pub fn get_provider(id: &str) -> Option<&'static ProviderFingerprint> {
         .get(id)
 }
 
+/// Check whether a CNAME target matches a provider pattern on a DNS label
+/// boundary. Plain substring matching is unsafe: an attacker-controlled host
+/// such as `now.sh.attacker.com` or `my-wix.com.evil.net` must not match
+/// `now.sh` / `wix.com`.
+pub fn cname_matches_pattern(cname: &str, pattern: &str) -> bool {
+    let host = cname.trim().trim_end_matches('.').to_lowercase();
+    let pattern = pattern.trim().to_lowercase();
+    if host.is_empty() || pattern.is_empty() {
+        return false;
+    }
+
+    // Leading-dot patterns are explicit suffix patterns (".s3.amazonaws.com")
+    if let Some(stripped) = pattern.strip_prefix('.') {
+        let stripped = stripped.trim_end_matches('.');
+        if stripped.is_empty() {
+            return false;
+        }
+        return host.ends_with(&format!(".{}", stripped));
+    }
+
+    // Trailing-dot patterns describe a label prefix (e.g. "s3-website.")
+    if let Some(core) = pattern.strip_suffix('.') {
+        if core.is_empty() {
+            return false;
+        }
+        return host.split('.').any(|label| {
+            label == core
+                || label.starts_with(&format!("{}-", core))
+                || (core.ends_with('-') && label.starts_with(core))
+        });
+    }
+
+    // Domain-like patterns must match the host itself or a full suffix of it
+    if pattern.contains('.') {
+        return host == pattern || host.ends_with(&format!(".{}", pattern));
+    }
+
+    // Single-label fragment (e.g. "s3-website", "s3-website-"): match a label
+    // starting with the fragment on a delimiter boundary.
+    host.split('.').any(|label| {
+        label == pattern
+            || label.starts_with(&format!("{}-", pattern.trim_end_matches('-')))
+            || (pattern.ends_with('-') && label.starts_with(&pattern))
+    })
+}
+
 /// Match a CNAME against known cloud provider patterns
 pub fn match_cname(cname: &str) -> Vec<(CloudProvider, String)> {
     let fingerprints = get_all_fingerprints();
     let mut matches = Vec::new();
 
-    let cname_lower = cname.to_lowercase();
-
     for fp in fingerprints {
         for pattern in &fp.cname_patterns {
-            if cname_lower.contains(&pattern.to_lowercase()) {
+            if cname_matches_pattern(cname, pattern) {
                 matches.push((
                     CloudProvider::new(fp.id.clone(), fp.name.clone()),
-                    fp.name.clone()
+                    fp.name.clone(),
                 ));
                 break; // One match per provider is enough
             }
@@ -120,9 +164,9 @@ pub fn match_cname(cname: &str) -> Vec<(CloudProvider, String)> {
 /// Match A/AAAA records against known provider IP ranges
 pub fn match_a_records(ips: &[IpAddr]) -> Vec<(CloudProvider, String, String)> {
     let ip_ranges = IP_RANGES.get_or_init(|| build_ip_ranges(get_all_fingerprints()));
-    
+
     let mut matches = Vec::new();
-    
+
     for ip in ips {
         let ip_str = ip.to_string();
         for range in ip_ranges {
@@ -130,12 +174,15 @@ pub fn match_a_records(ips: &[IpAddr]) -> Vec<(CloudProvider, String, String)> {
                 matches.push((
                     CloudProvider::new(range.provider_id.clone(), range.provider_name.clone()),
                     range.provider_name.clone(),
-                    format!("A/AAAA record matches {} ({})", range.provider_name, range.cidr)
+                    format!(
+                        "A/AAAA record matches {} ({})",
+                        range.provider_name, range.cidr
+                    ),
                 ));
             }
         }
     }
-    
+
     matches
 }
 
@@ -143,27 +190,27 @@ pub fn match_a_records(ips: &[IpAddr]) -> Vec<(CloudProvider, String, String)> {
 fn ip_in_cidr(ip: &str, cidr: &str) -> bool {
     use std::net::IpAddr;
     use std::str::FromStr;
-    
+
     let ip = match IpAddr::from_str(ip) {
         Ok(ip) => ip,
         Err(_) => return false,
     };
-    
+
     let parts: Vec<&str> = cidr.split('/').collect();
     if parts.len() != 2 {
         return false;
     }
-    
+
     let network_ip = match IpAddr::from_str(parts[0]) {
         Ok(ip) => ip,
         Err(_) => return false,
     };
-    
+
     let prefix_len = match parts[1].parse::<u8>() {
         Ok(len) => len,
         Err(_) => return false,
     };
-    
+
     match (ip, network_ip) {
         (IpAddr::V4(ip), IpAddr::V4(network)) => {
             if prefix_len == 0 {
@@ -172,7 +219,11 @@ fn ip_in_cidr(ip: &str, cidr: &str) -> bool {
             if prefix_len > 32 {
                 return false;
             }
-            let mask = if prefix_len >= 32 { u32::MAX } else { !0u32 << (32 - prefix_len) };
+            let mask = if prefix_len >= 32 {
+                u32::MAX
+            } else {
+                !0u32 << (32 - prefix_len)
+            };
             let ip_u32 = u32::from(ip);
             let network_u32 = u32::from(network);
             (ip_u32 & mask) == (network_u32 & mask)
@@ -186,20 +237,20 @@ fn ip_in_cidr(ip: &str, cidr: &str) -> bool {
             let full_bits = prefix_len as usize;
             let full_segments = full_bits / 16;
             let remaining_bits = full_bits % 16;
-            
+
             for i in 0..full_segments.min(8) {
                 if ip_segments[i] != network_segments[i] {
                     return false;
                 }
             }
-            
+
             if remaining_bits > 0 && full_segments < 8 {
                 let mask = !0u16 << (16 - remaining_bits);
                 if (ip_segments[full_segments] & mask) != (network_segments[full_segments] & mask) {
                     return false;
                 }
             }
-            
+
             true
         }
         _ => false,
@@ -223,10 +274,9 @@ pub fn check_nxdomain(record: &Subdomain) -> Vec<(CloudProvider, String)> {
         // Dangling CNAME pointing at this provider
         if !fp.cname_patterns.is_empty() {
             let dangling = record.dangling_cnames.iter().any(|cname| {
-                let cname_lower = cname.to_lowercase();
                 fp.cname_patterns
                     .iter()
-                    .any(|p| cname_lower.contains(&p.to_lowercase()))
+                    .any(|p| cname_matches_pattern(cname, p))
             });
             if dangling {
                 matches.push((
@@ -237,19 +287,22 @@ pub fn check_nxdomain(record: &Subdomain) -> Vec<(CloudProvider, String)> {
             }
         }
 
-        // NS-based takeover (provider nameservers authoritative but zone empty)
-        if !fp.ns_patterns.is_empty() {
-            let ns_match = record.ns_records.iter().any(|ns| {
-                let ns_lower = ns.to_lowercase();
-                fp.ns_patterns
-                    .iter()
-                    .any(|p| ns_lower.contains(&p.to_lowercase()))
-            });
-            if ns_match
-                && record.a_records.is_empty()
+        // NS-based takeover (provider nameservers authoritative but zone empty).
+        // Tightened: only providers that explicitly declare NS-based takeover
+        // (nxdomain flag), every NS record must belong to the provider, and
+        // the zone must have no A/AAAA/CNAME/MX/TXT data at all. This avoids
+        // flagging ordinary zones that happen to use a provider's nameservers.
+        if fp.nxdomain && !fp.ns_patterns.is_empty() && !record.ns_records.is_empty() {
+            let all_provider_ns = record
+                .ns_records
+                .iter()
+                .all(|ns| fp.ns_patterns.iter().any(|p| cname_matches_pattern(ns, p)));
+            let zone_empty = record.a_records.is_empty()
+                && record.aaaa_records.is_empty()
                 && record.cname_records.is_empty()
                 && record.mx_records.is_empty()
-            {
+                && record.txt_records.is_empty();
+            if all_provider_ns && zone_empty {
                 matches.push((
                     CloudProvider::new(fp.id.clone(), fp.name.clone()),
                     fp.name.clone(),
@@ -270,9 +323,9 @@ pub fn check_takeover_signatures(
 ) -> Vec<(CloudProvider, ConfidenceLevel, String)> {
     let provider_id = provider.as_str();
     let provider_fp = get_provider(provider_id);
-    
+
     let mut results = Vec::new();
-    
+
     if let Some(fp) = provider_fp {
         for sig in &fp.takeover_signatures {
             // NXDOMAIN-only signatures carry no HTTP evidence; dangling CNAMEs
@@ -291,7 +344,7 @@ pub fn check_takeover_signatures(
                         results.push((
                             CloudProvider::new(fp.id.clone(), fp.name.clone()),
                             confidence,
-                            sig.description.clone()
+                            sig.description.clone(),
                         ));
                         break;
                     }
@@ -299,12 +352,15 @@ pub fn check_takeover_signatures(
             }
         }
     }
-    
+
     results
 }
 
-/// Deeper validation for high-confidence findings
-/// Attempts to verify if the resource is actually claimable
+/// Stored-evidence re-check for high-confidence findings.
+///
+/// This performs no live DNS or provider query: it only re-evaluates the DNS
+/// evidence already collected in `record` and reports honestly that
+/// claimability was NOT verified.
 pub async fn validate_claimability(
     provider: &CloudProvider,
     _subdomain: &str,
@@ -314,40 +370,28 @@ pub async fn validate_claimability(
     let fp = get_provider(provider_id);
 
     let mut details = String::new();
-    let mut claimable = None;
 
     if let Some(fp) = fp {
-        // A dangling CNAME to this provider is strong evidence of a claimable resource
         if let Some(cname) = record.dangling_cnames.iter().find(|cname| {
-            let cname_lower = cname.to_lowercase();
             fp.cname_patterns
                 .iter()
-                .any(|p| cname_lower.contains(&p.to_lowercase()))
+                .any(|p| cname_matches_pattern(cname, p))
         }) {
-            claimable = Some(true);
             details = format!(
-                "CNAME {} points to {} and the target no longer resolves - resource likely claimable",
+                "Stored-evidence re-check: CNAME target {} (provider: {}) was recorded as not resolving. \
+                 Claimability was not verified against the provider and would require manual confirmation.",
                 cname, fp.name
             );
-        }
-
-        // NS-based takeover (e.g. DigitalOcean): nameservers are the provider's,
-        // but the zone holds no records for this domain
-        if claimable.is_none() && !fp.ns_patterns.is_empty() {
-            let ns_match = record.ns_records.iter().any(|ns| {
-                let ns_lower = ns.to_lowercase();
-                fp.ns_patterns
+        } else if fp.nxdomain && !fp.ns_patterns.is_empty() {
+            let all_provider_ns = !record.ns_records.is_empty()
+                && record
+                    .ns_records
                     .iter()
-                    .any(|p| ns_lower.contains(&p.to_lowercase()))
-            });
-            if ns_match
-                && record.a_records.is_empty()
-                && record.cname_records.is_empty()
-                && record.mx_records.is_empty()
-            {
-                claimable = Some(true);
+                    .all(|ns| fp.ns_patterns.iter().any(|p| cname_matches_pattern(ns, p)));
+            if all_provider_ns {
                 details = format!(
-                    "NS records point to {} but the zone has no records - likely claimable",
+                    "Stored-evidence re-check: nameservers point to {} and the stored zone is empty. \
+                     Claimability was not verified against the provider and would require manual confirmation.",
                     fp.name
                 );
             }
@@ -355,11 +399,14 @@ pub async fn validate_claimability(
     }
 
     if details.is_empty() {
-        details = "No definitive claimability determination possible without authentication".to_string();
+        details =
+            "Stored-evidence re-check: stored DNS evidence still matches the provider pattern; \
+                   claimability was not verified and would require manual confirmation."
+                .to_string();
     }
 
     crate::models::ValidationResult {
-        claimable,
+        claimable: None,
         details,
         checked_at: chrono::Utc::now().to_rfc3339(),
     }
@@ -427,8 +474,12 @@ mod tests {
     fn test_healthy_resolution_not_flagged_by_nxdomain_sig() {
         init_providers().ok();
         // A provider with an NXDOMAIN-only signature must not fire on HTTP content
-        let prov = CloudProvider::new("aws_elastic_beanstalk".to_string(), "AWS Elastic Beanstalk".to_string());
-        let results = check_takeover_signatures(&prov, 200, "<html>healthy app</html>", &HashMap::new());
+        let prov = CloudProvider::new(
+            "aws_elastic_beanstalk".to_string(),
+            "AWS Elastic Beanstalk".to_string(),
+        );
+        let results =
+            check_takeover_signatures(&prov, 200, "<html>healthy app</html>", &HashMap::new());
         assert!(results.is_empty());
     }
 
@@ -437,7 +488,143 @@ mod tests {
         // get_all_fingerprints() must work without an explicit init_providers()
         // call and must never deadlock (regression: re-entrant OnceLock init)
         let fps = get_all_fingerprints();
-        assert!(fps.len() > 50, "providers should load lazily, got {}", fps.len());
-        assert!(get_provider("heroku").is_some(), "provider map should load lazily");
+        assert!(
+            fps.len() > 30,
+            "providers should load lazily, got {}",
+            fps.len()
+        );
+        assert!(
+            get_provider("heroku").is_some(),
+            "provider map should load lazily"
+        );
+    }
+
+    #[test]
+    fn test_embedded_provider_integrity_and_readme_consistency() {
+        let readme = include_str!("../README.md");
+        let fps = get_all_fingerprints();
+        assert!(!fps.is_empty());
+        for fp in fps {
+            // Every shipped provider must be reachable by at least one matching strategy
+            assert!(
+                !fp.cname_patterns.is_empty()
+                    || !fp.a_record_patterns.is_empty()
+                    || !fp.ns_patterns.is_empty(),
+                "provider {} has no CNAME/A/NS matching pattern (unreachable)",
+                fp.id
+            );
+            // Status/confidence mapping must be coherent
+            let status = fp.status.as_deref().expect("provider status present");
+            let expected_conf = match status {
+                "Vulnerable" => "High",
+                "Edge case" => "Medium",
+                "Not vulnerable" => "Low",
+                other => panic!("unexpected provider status {} for {}", other, fp.id),
+            };
+            assert_eq!(
+                fp.confidence, expected_conf,
+                "confidence mismatch for {} (status {})",
+                fp.id, status
+            );
+            // Every provider must be documented in the README table
+            assert!(
+                readme.contains(&format!("`{}`", fp.id)),
+                "provider {} missing from README provider table",
+                fp.id
+            );
+        }
+
+        let count = fps.len();
+        assert!(
+            readme.contains(&format!("**{} cloud services**", count))
+                || readme.contains(&format!("({} providers)", count)),
+            "README provider count does not match embedded data ({})",
+            count
+        );
+
+        // Confidence mapping sanity vs source data
+        assert_eq!(
+            get_provider("heroku").unwrap().status.as_deref(),
+            Some("Edge case")
+        );
+        assert_eq!(get_provider("heroku").unwrap().confidence, "Medium");
+        assert_eq!(
+            get_provider("aws_s3").unwrap().status.as_deref(),
+            Some("Vulnerable")
+        );
+        assert_eq!(get_provider("aws_s3").unwrap().confidence, "High");
+        assert_eq!(
+            get_provider("fastly").unwrap().status.as_deref(),
+            Some("Not vulnerable")
+        );
+        assert_eq!(get_provider("fastly").unwrap().confidence, "Low");
+    }
+
+    #[test]
+    fn test_cname_matching_requires_label_boundary() {
+        init_providers().ok();
+        // Legitimate provider hosts match
+        assert!(
+            match_cname("bucket.s3.amazonaws.com")
+                .iter()
+                .any(|(p, _)| p.id == "aws_s3")
+        );
+        assert!(
+            match_cname("foo.now.sh")
+                .iter()
+                .any(|(p, _)| p.id == "vercel")
+        );
+        assert!(
+            match_cname("foo.web.app")
+                .iter()
+                .any(|(p, _)| p.id == "firebase")
+        );
+        assert!(
+            match_cname("foo.wixsite.com")
+                .iter()
+                .any(|(p, _)| p.id == "wix")
+        );
+
+        // Attacker-controlled hosts merely containing the pattern must not match
+        assert!(match_cname("now.sh.attacker.com").is_empty());
+        assert!(match_cname("evil-now.sh").is_empty());
+        assert!(match_cname("web.app.attacker.com").is_empty());
+        assert!(match_cname("evilweb.app").is_empty());
+        assert!(match_cname("wix.com.attacker.com").is_empty());
+        assert!(match_cname("notwix.com").is_empty());
+        assert!(match_cname("s3.attacker.com").is_empty());
+    }
+
+    #[tokio::test]
+    async fn test_validate_does_not_claim_claimability() {
+        init_providers().ok();
+        let mut record = blank_record("dev.example.com");
+        record.cname_records = vec!["dev-example.herokuapp.com".to_string()];
+        record.dangling_cnames = vec!["dev-example.herokuapp.com".to_string()];
+        let provider = CloudProvider::new("heroku".to_string(), "Heroku".to_string());
+        let result = validate_claimability(&provider, "dev.example.com", &record).await;
+        assert_eq!(result.claimable, None);
+        assert!(result.details.contains("Stored-evidence re-check"));
+        assert!(result.details.contains("not verified"));
+    }
+
+    #[test]
+    fn test_ns_mixed_nameservers_not_flagged() {
+        init_providers().ok();
+        let mut record = blank_record("example.com");
+        record.ns_records = vec![
+            "ns1.digitalocean.com".to_string(),
+            "ns1.otherprovider.net".to_string(),
+        ];
+        assert!(check_nxdomain(&record).is_empty());
+    }
+
+    #[test]
+    fn test_ns_with_zone_data_not_flagged() {
+        init_providers().ok();
+        let mut record = blank_record("example.com");
+        record.ns_records = vec!["ns1.digitalocean.com".to_string()];
+        record.txt_records = vec!["v=spf1 -all".to_string()];
+        assert!(check_nxdomain(&record).is_empty());
     }
 }
