@@ -28,7 +28,7 @@ A fast, concurrent subdomain takeover detection tool written in Rust. It enumera
 ### From crates.io
 
 ```bash
-cargo install subdomain-takeover
+cargo install subtake
 ```
 
 ### From Source

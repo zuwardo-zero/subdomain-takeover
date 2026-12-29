@@ -6,7 +6,7 @@
 use anyhow::Result;
 use clap::Parser;
 use std::time::Instant;
-use subdomain_takeover::{Cli, Config, benchmark::run_benchmark, run};
+use subtake::{Cli, Config, benchmark::run_benchmark, run};
 use tracing_subscriber::{EnvFilter, fmt};
 
 #[tokio::main]

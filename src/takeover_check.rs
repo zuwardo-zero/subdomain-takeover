@@ -241,7 +241,7 @@ fn build_http_client(config: &Config) -> Result<Client> {
     // hop can be validated asynchronously (public IP + scope policy).
     let client = Client::builder()
         .timeout(Duration::from_secs(config.timeout))
-        .user_agent("subdomain-takeover/0.1.0 (Security Research)")
+        .user_agent("subtake/0.1.0 (Security Research)")
         .redirect(reqwest::redirect::Policy::none())
         .gzip(true)
         .brotli(true)

@@ -1,5 +1,5 @@
 [package]
-name = "subdomain-takeover"
+name = "subtake"
 version = "0.1.0"
 edition = "2024"
 description = "Subdomain takeover detection tool - enumerates subdomains via CT logs and DNS brute force, checks for dangling DNS records pointing to unclaimed cloud resources"

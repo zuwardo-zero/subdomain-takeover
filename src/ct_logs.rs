@@ -126,7 +126,7 @@ pub async fn enumerate(config: &Config) -> Result<Vec<String>> {
 fn build_client(config: &Config) -> Result<Client> {
     let client = Client::builder()
         .timeout(Duration::from_secs(config.timeout))
-        .user_agent("subdomain-takeover/0.1.0 (Security Research)")
+        .user_agent("subtake/0.1.0 (Security Research)")
         .gzip(true)
         .brotli(true)
         .deflate(true)
