@@ -5,7 +5,12 @@ edition = "2024"
 description = "Subdomain takeover detection tool - enumerates subdomains via CT logs and DNS brute force, checks for dangling DNS records pointing to unclaimed cloud resources"
 license = "MIT"
 repository = "https://github.com/zuwardo-zero/subdomain-takeover"
+homepage = "https://github.com/zuwardo-zero/subdomain-takeover"
+readme = "README.md"
 authors = ["zuwardo-zero"]
+keywords = ["security", "subdomain", "takeover", "dns", "recon"]
+categories = ["command-line-utilities", "network-programming"]
+exclude = ["data/wordlists/*"]
 
 [dependencies]
 # Async runtime
